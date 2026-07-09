@@ -1,0 +1,8 @@
+{
+  "name": "resume-coach-docx",
+  "private": true,
+  "description": "DOCX/PDF exporter for the resume-coach skill",
+  "dependencies": {
+    "docx": "^9.6.1"
+  }
+}

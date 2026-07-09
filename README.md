@@ -1,6 +1,6 @@
 # Resume Coach — a Claude skill that diagnoses and rewrites your resume against a JD
 
-Paste your **resume** + the **job description**. Get back a **diagnosis** (match score, 🟢/🟡/🔴 fit matrix, red-line flags) and a **bullet-by-bullet rewrite** that reads like a strong human wrote it — not AI mush.
+Paste your **resume** + the **job description**. Get back two **Word documents**: an optimized **Version 1 resume** ready to send, and a **before/after comparison** so you see exactly what changed — rewritten to read like a strong human wrote it, not AI mush.
 
 Built for **crypto / fintech data-analyst** roles (OI, funding rate, eFTD, DAU/MAU, Binance / OKX / Bybit / Coinbase vocabulary), with a clean **generic fallback** for any role or industry.
 
@@ -8,9 +8,10 @@ Built for **crypto / fintech data-analyst** roles (OI, funding rate, eFTD, DAU/M
 
 ## What you get
 
-1. **Diagnose** — a match score /10, a fit matrix mapping each JD requirement to your evidence (or gap), and first-principles red-line flags (passive voice, missing scale, metric misuse, overclaim, JD-language mismatch).
-2. **Rewrite** — each weak bullet turned into `context → action → result` form, quantified, pushed to the influence layer, ≤2 lines, no buzzwords.
-3. **Wrap-up** — 3 interview questions your new resume invites, and a one-line read on where you're now competitive.
+1. **`<Name>_resume_v1.docx`** — the optimized Version 1 resume: every bullet in `context → action → result` form, quantified, pushed to the influence layer, ≤2 lines, no buzzwords. (`--pdf` also emits a PDF.)
+2. **`<Name>_before_after.docx`** — a bullet-by-bullet before/after so you can see and approve each change.
+
+The diagnosis (match score, 🟢/🟡/🔴 fit matrix, red-line flags) runs **silently** to drive the rewrite — ask "what's weak?" if you want to see it.
 
 ## Install
 
@@ -52,13 +53,16 @@ The skill will run diagnose → rewrite in one pass. If you'd rather review the 
 
 ```
 resume-coach/
-├── SKILL.md                        # the workflow: diagnose → rewrite → wrap up
-└── references/
-    ├── diagnosis-framework.md      # match score, fit matrix, red-line scanner
-    ├── rewrite-rules.md            # resume standards + banned-verb table
-    ├── crypto-module.md            # crypto/fintech vocabulary + per-exchange signals
-    ├── bullet-examples.md          # 8 before/after examples (the quality bar)
-    └── probing-questions.md        # how to pull real facts without fabricating
+├── SKILL.md                        # the workflow: silent diagnose → rewrite → export .docx
+├── references/
+│   ├── diagnosis-framework.md      # match score, fit matrix, red-line scanner (internal)
+│   ├── rewrite-rules.md            # resume standards + banned-verb table
+│   ├── crypto-module.md            # crypto/fintech vocabulary + per-exchange signals
+│   ├── bullet-examples.md          # 8 before/after examples (the quality bar)
+│   └── probing-questions.md        # how to pull real facts without fabricating
+└── scripts/
+    ├── build_docx.js               # resume JSON → V1 .docx + before/after .docx (+ --pdf)
+    └── package.json                # `npm install` here once to get the docx dependency
 ```
 
 ## Design principles

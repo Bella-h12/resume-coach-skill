@@ -2,3 +2,6 @@
 *.zip
 node_modules/
 .env
+
+resume-coach/scripts/node_modules/
+resume-coach/scripts/package-lock.json

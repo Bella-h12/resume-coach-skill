@@ -5,7 +5,7 @@ description: Diagnose and rewrite a resume against a specific job description (J
 
 # Resume Coach
 
-Turn a raw resume + a target JD into a **diagnosis + a rewrite**: what matches, what's weak, what's a real gap — then rewritten bullets that read like a strong human wrote them, not an AI.
+Turn a raw resume + a target JD into **two Word documents**: an optimized **Version 1 resume** ready to send, and a **before/after comparison** so the user sees exactly what changed. The diagnosis that drives the rewrite runs silently under the hood — it's not part of the output unless the user asks for it.
 
 This is the packaged brain from a crypto/fintech data-analyst coaching workflow. It is **crypto-native by default** but degrades gracefully to any role.
 
@@ -30,57 +30,45 @@ You **improve the language and structure of what is real**. You never invent num
 
 ## Workflow
 
-Run these three steps in order. For a true "one-click" pass, do all three in a single response. If the user prefers, pause after Step 1 for confirmation.
+The deliverable is **two Word documents**: (1) an optimized **Version 1 resume**, ready to send; (2) a **before/after comparison**. The diagnosis still happens — but **silently, to guide the rewrite. Do not print the diagnosis as output.**
 
-### Step 1 · Diagnose (before touching any wording)
+### Step 1 · Diagnose silently (internal only — do not show)
 
-Read `references/diagnosis-framework.md` and produce:
+Read `references/diagnosis-framework.md` and work out, for your own guidance: the match score, the 🟢/🟡/🔴 fit matrix, the red-line flags, and the prioritized fix list. **Keep all of this internal.** It decides which bullets to rewrite and how — it is never part of what you hand back. (Only surface a diagnosis if the user explicitly asks "why" or "what's weak".)
 
-1. **Match score X/10** with a 2-sentence rationale (not a vanity number — tie it to specific dimensions).
-2. **Fit matrix** across three bands:
-   - 🟢 **Strong match** — JD requirement → resume evidence, cited inline
-   - 🟡 **Weak match** — present but under-sold; what to reframe
-   - 🔴 **Real gap** — missing or a decision-risk (location, tenure, domain)
-3. **Red-line scan** — first-principles objective flags only (passive voice, filler adjectives, missing scale, metric misuse like R² on a classifier, factual overclaim, JD-language mismatch). Do **not** flag speculative "this company probably wants X" — that's not first-principles.
+### Step 2 · Fill the facts (so V1 isn't full of holes)
 
-Output a short **prioritized fix list** (top 3–5 bullets to fix, in order).
+The zero-fabrication rule means a rewrite is only as strong as the real numbers behind it. Before generating the document, scan for bullets that lack a number/scale. For each, ask a focused question from `references/probing-questions.md` and wait for the user's answer. Only after you've gathered what's realistically available do you build V1. If the user can't supply a figure, keep a `[需补充: …]` marker in that spot rather than inventing one.
 
-### Step 2 · Rewrite (bullet by bullet)
+### Step 3 · Produce Version 1 + before/after, then export to Word/PDF
 
-Read `references/rewrite-rules.md` and, for crypto/fintech DA roles, also `references/crypto-module.md`. Use `references/bullet-examples.md` as the quality bar.
-
-For each weak bullet, output **before → after**:
-
-```
-❌ Before: 负责构建和维护数据看板
-✅ After:  使用 SQL + Tableau 构建覆盖 12 个区域的用户增长看板，日均查阅 80+ 次，直接支撑 BD 团队周会决策
-   Why:   原文无规模、无频率、无影响 — 补齐后落在"影响层"而非"执行层"
-```
-
-Every rewritten bullet must:
+Read `references/rewrite-rules.md` and, for crypto/fintech DA roles, also `references/crypto-module.md`. Use `references/bullet-examples.md` as the quality bar. Every rewritten bullet must:
 - lead with a strong action verb (Built / Designed / Led / Delivered / Reduced / Drove / Identified — not 负责/参与/熟悉/优化)
 - follow **context → action → result** (no STAR labels)
 - carry ≥1 number, %, or scale indicator (or an explicit `[需补充]` marker)
 - push to the **influence layer** (what decision/outcome it drove), not the execution layer
 - stay ≤2 lines, no passive voice, no filler adjectives
 
-If a bullet is already strong, say so in one line and move on — don't churn it.
+Assemble a JSON spec (schema documented at the top of `scripts/build_docx.js`) holding the **full rewritten resume** plus a `comparison` array of `{before, after, why}` for each bullet you changed. Then generate the files:
 
-### Step 3 · Wrap up
+```bash
+cd <skill-dir>/scripts && npm install    # first run only — installs `docx`
+node build_docx.js /path/to/spec.json --out-dir /path/to/output
+# add --pdf to also emit PDF (needs LibreOffice; otherwise open the .docx in Word → Save as PDF)
+```
 
-Close with:
-
-1. **针对这份 JD 的高频面试问题** — 3 questions the rewritten resume now invites, each with a one-line prep angle based on what you learned.
-2. **一句话总结** — where this resume is now competitive, and the single biggest remaining gap.
+This writes `<Name>_resume_v1.docx` (the optimized Version 1) and `<Name>_before_after.docx` (the comparison). Hand the user the file paths. Keep any spoken summary to one or two lines — the documents are the deliverable, not a wall of chat text.
 
 ## Anti-generic guardrail
 
 Every bullet must pass a silent read-aloud test: *would a real person say this out loud in an interview?* If it sounds like "leveraged cross-functional synergies to drive impactful outcomes / 赋能业务闭环," it fails — rewrite with the concrete action underneath. Banned mushy verbs and their replacements are in `references/rewrite-rules.md`.
 
-## Reference files
+## Reference files & scripts
 
-- `references/diagnosis-framework.md` — match score, fit matrix, red-line scanner
+- `references/diagnosis-framework.md` — the silent diagnosis: match score, fit matrix, red-line scanner
 - `references/rewrite-rules.md` — resume standards, banned-verb table, quantification rules
 - `references/crypto-module.md` — crypto/fintech-DA vocabulary + per-exchange signals (load only for crypto roles)
 - `references/bullet-examples.md` — 8 before/after examples as the quality bar
 - `references/probing-questions.md` — targeted questions to pull real facts when a bullet is thin
+- `scripts/build_docx.js` — turns the resume JSON spec into `<Name>_resume_v1.docx` + `<Name>_before_after.docx` (`--pdf` for PDF); JSON schema documented at the top of the file
+- `scripts/package.json` — run `npm install` in `scripts/` once to get the `docx` dependency
