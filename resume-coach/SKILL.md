@@ -40,6 +40,10 @@ Read `references/diagnosis-framework.md` and work out, for your own guidance: th
 
 The zero-fabrication rule means a rewrite is only as strong as the real numbers behind it. Before generating the document, scan for bullets that lack a number/scale. For each, ask a focused question from `references/probing-questions.md` and wait for the user's answer. Only after you've gathered what's realistically available do you build V1. If the user can't supply a figure, keep a `[需补充: …]` marker in that spot rather than inventing one.
 
+### Step 2.5 · Content-sufficiency check (fill the page — legitimately)
+
+A resume that fills less than ~one page gets screened out as "hasn't done much." **Before exporting, estimate the fill** (see `references/thin-resume-playbook.md`). If it projects under ~0.8 page, do **not** render a half-empty doc — run the expansion pass first: mine each role for the achievements the user compressed into one line, expand each bullet to a full two lines, and surface legitimate sections they left off (Projects / 竞赛 / 毕设, relevant coursework, certifications, awards). This is an **evidence interview**, not fabrication — you ask, they answer, you write only what's real. Target a full one page (<10 yrs experience); never pad to two pages with fluff. This is the most common reason a rewrite looks weak, so check it every time.
+
 ### Step 3 · Produce Version 1 + before/after, then export to Word/PDF
 
 Read `references/rewrite-rules.md` and, for crypto/fintech DA roles, also `references/crypto-module.md`. Use `references/bullet-examples.md` as the quality bar. Every rewritten bullet must:
@@ -70,5 +74,6 @@ Every bullet must pass a silent read-aloud test: *would a real person say this o
 - `references/crypto-module.md` — crypto/fintech-DA vocabulary + per-exchange signals (load only for crypto roles)
 - `references/bullet-examples.md` — 8 before/after examples as the quality bar
 - `references/probing-questions.md` — targeted questions to pull real facts when a bullet is thin
+- `references/thin-resume-playbook.md` — how to fill a page when the resume is short, without fabricating (sufficiency check + expansion levers)
 - `scripts/build_docx.js` — turns the resume JSON spec into `<Name>_resume_v1.docx` + `<Name>_before_after.docx` (`--pdf` for PDF); JSON schema documented at the top of the file
 - `scripts/package.json` — run `npm install` in `scripts/` once to get the `docx` dependency

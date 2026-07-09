@@ -58,61 +58,85 @@ function runs(text, base = {}) {
   return out.length ? out : [new TextRun({ text, ...base })];
 }
 
-const sectionHeader = (t) => new Paragraph({
-  spacing: { before: 200, after: 26 },
+// Body sizes are in half-points: 20 = 10pt (standard resume body). Larger, readable,
+// and fills a normal-density page. The exporter also auto-scales (see sizeFor) so a
+// dense resume tightens and a sparse one breathes — both aim at one full page.
+const sectionHeader = (t, s) => new Paragraph({
+  spacing: { before: s.gapSection, after: 30 },
   border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: ACCENT } },
-  children: [new TextRun({ text: t, bold: true, size: 20, color: ACCENT, font: FONT, allCaps: true })]
+  children: [new TextRun({ text: t, bold: true, size: s.head, color: ACCENT, font: FONT, allCaps: true })]
 });
 
-const jobHeader = (company, role, date, location) => new Paragraph({
-  spacing: { before: 120, after: 6 },
+const jobHeader = (company, role, date, location, s) => new Paragraph({
+  spacing: { before: s.gapJob, after: 8 },
   tabStops: [{ type: TabStopType.RIGHT, position: CONTENT_WIDTH }],
   children: [
-    new TextRun({ text: company, bold: true, size: 20, font: FONT, color: DARK }),
-    role ? new TextRun({ text: `  ${role}`, size: 18, font: FONT, color: GRAY }) : null,
-    new TextRun({ text: `\t${[date, location].filter(Boolean).join("  ·  ")}`, size: 17, font: FONT, color: GRAY }),
+    new TextRun({ text: company, bold: true, size: s.role, font: FONT, color: DARK }),
+    role ? new TextRun({ text: `  ${role}`, size: s.body, font: FONT, color: GRAY }) : null,
+    new TextRun({ text: `\t${[date, location].filter(Boolean).join("  ·  ")}`, size: s.meta, font: FONT, color: GRAY }),
   ].filter(Boolean)
 });
 
-const bulletP = (text) => new Paragraph({
+const bulletP = (text, s) => new Paragraph({
   numbering: { reference: "bullets", level: 0 },
-  spacing: { before: 5, after: 5 },
+  spacing: { before: s.gapBullet, after: s.gapBullet, line: 264, lineRule: "auto" },
   indent: { left: 380, hanging: 240 },
-  children: runs(text, { size: 17, font: FONT, color: DARK })
+  children: runs(text, { size: s.body, font: FONT, color: DARK })
 });
 
-const projectTitle = (title, date) => new Paragraph({
-  spacing: { before: 120, after: 8 },
+const projectTitle = (title, date, s) => new Paragraph({
+  spacing: { before: s.gapJob, after: 8 },
   tabStops: [{ type: TabStopType.RIGHT, position: CONTENT_WIDTH }],
   children: [
-    new TextRun({ text: title, bold: true, size: 17, font: FONT, color: DARK }),
-    date ? new TextRun({ text: `\t${date}`, size: 16, font: FONT, color: GRAY }) : null
+    new TextRun({ text: title, bold: true, size: s.body, font: FONT, color: DARK }),
+    date ? new TextRun({ text: `\t${date}`, size: s.meta, font: FONT, color: GRAY }) : null
   ].filter(Boolean)
 });
 
-const projectBody = (text) => new Paragraph({
-  spacing: { before: 3, after: 12 },
-  children: runs(text, { size: 16, font: FONT, color: DARK })
+const projectBody = (text, s) => new Paragraph({
+  spacing: { before: 4, after: 14, line: 264, lineRule: "auto" },
+  children: runs(text, { size: s.body, font: FONT, color: DARK })
 });
 
-const skillRow = (label, value) => new Paragraph({
-  spacing: { before: 6, after: 6 },
+const skillRow = (label, value, s) => new Paragraph({
+  spacing: { before: 8, after: 8 },
   children: [
-    new TextRun({ text: `${label}:  `, bold: true, size: 16, font: FONT, color: DARK }),
-    ...runs(value, { size: 16, font: FONT, color: DARK })
+    new TextRun({ text: `${label}:  `, bold: true, size: s.body, font: FONT, color: DARK }),
+    ...runs(value, { size: s.body, font: FONT, color: DARK })
   ]
 });
 
-const eduRow = (school, badge, degree, date, location) => new Paragraph({
-  spacing: { before: 100, after: 6 },
+const eduRow = (school, badge, degree, date, location, s) => new Paragraph({
+  spacing: { before: s.gapJob, after: 8 },
   tabStops: [{ type: TabStopType.RIGHT, position: CONTENT_WIDTH }],
   children: [
-    new TextRun({ text: school, bold: true, size: 17, font: FONT, color: DARK }),
-    badge ? new TextRun({ text: `  ${badge}`, size: 15, font: FONT, color: GRAY }) : null,
-    new TextRun({ text: `\t${[date, location].filter(Boolean).join("  ·  ")}`, size: 16, font: FONT, color: GRAY }),
-    degree ? new TextRun({ text: `\n${degree}`, size: 16, font: FONT, color: GRAY, break: 1 }) : null
+    new TextRun({ text: school, bold: true, size: s.role, font: FONT, color: DARK }),
+    badge ? new TextRun({ text: `  ${badge}`, size: s.meta, font: FONT, color: GRAY }) : null,
+    new TextRun({ text: `\t${[date, location].filter(Boolean).join("  ·  ")}`, size: s.meta, font: FONT, color: GRAY }),
+    degree ? new TextRun({ text: `\n${degree}`, size: s.meta, font: FONT, color: GRAY, break: 1 }) : null
   ].filter(Boolean)
 });
+
+// ── auto-scale sizing toward a full single page ──
+// Estimate content volume (bullets weighted by length + projects + skills),
+// then pick body font + vertical gaps: sparse resume breathes, dense one tightens.
+function sizeFor(spec) {
+  let units = 0;
+  for (const e of (spec.experience || [])) {
+    units += 1.2; // role header
+    for (const b of (e.bullets || [])) units += 1 + Math.min(1.4, b.length / 90); // ~lines
+  }
+  for (const p of (spec.projects || [])) units += 1.4 + Math.min(1.4, (p.body || "").length / 90);
+  units += (spec.education || []).length * 1.4;
+  units += (spec.skills || []).length * 1.0;
+  units += spec.summary ? 1.8 : 0;
+
+  // ~26 "units" comfortably fills a letter page at 10pt. Scale around that.
+  if (units <= 18)      return { body: 22, role: 24, meta: 20, head: 23, gapSection: 300, gapJob: 170, gapBullet: 9 };  // sparse → 11pt, airy
+  if (units <= 30)      return { body: 20, role: 22, meta: 19, head: 22, gapSection: 240, gapJob: 130, gapBullet: 7 };  // normal → 10pt
+  if (units <= 42)      return { body: 19, role: 21, meta: 18, head: 21, gapSection: 190, gapJob: 110, gapBullet: 6 };  // full → 9.5pt
+  return                       { body: 17, role: 20, meta: 17, head: 20, gapSection: 150, gapJob: 90,  gapBullet: 5 };  // dense → 8.5pt (cram to 1pg)
+}
 
 // ── document scaffolding shared by both docs ──
 function makeDoc(children) {
@@ -143,41 +167,42 @@ function buildResume(spec) {
     { experience: "Professional Experience", projects: "Selected Projects", education: "Education", skills: "Skills" },
     spec.sectionTitles || {}
   );
+  const s = sizeFor(spec);
   const kids = [];
 
   kids.push(new Paragraph({
-    alignment: AlignmentType.CENTER, spacing: { after: 24 },
-    children: [new TextRun({ text: spec.name || "", bold: true, size: 32, font: FONT, color: DARK })]
+    alignment: AlignmentType.CENTER, spacing: { after: 26 },
+    children: [new TextRun({ text: spec.name || "", bold: true, size: 34, font: FONT, color: DARK })]
   }));
   if (spec.contact) kids.push(new Paragraph({
     alignment: AlignmentType.CENTER, spacing: { after: 16 },
-    children: [new TextRun({ text: spec.contact, size: 16, font: FONT, color: GRAY })]
+    children: [new TextRun({ text: spec.contact, size: s.meta, font: FONT, color: GRAY })]
   }));
   kids.push(new Paragraph({ border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: RULE } }, spacing: { after: 28 }, children: [] }));
 
   if (spec.summary) kids.push(new Paragraph({
-    spacing: { before: 60, after: 60 },
-    children: runs(spec.summary, { size: 16, font: FONT, color: GRAY })
+    spacing: { before: 60, after: 60, line: 268, lineRule: "auto" },
+    children: runs(spec.summary, { size: s.body, font: FONT, color: GRAY })
   }));
 
   if (spec.experience?.length) {
-    kids.push(sectionHeader(T.experience));
+    kids.push(sectionHeader(T.experience, s));
     for (const e of spec.experience) {
-      kids.push(jobHeader(e.company, e.role, e.date, e.location));
-      for (const b of (e.bullets || [])) kids.push(bulletP(b));
+      kids.push(jobHeader(e.company, e.role, e.date, e.location, s));
+      for (const b of (e.bullets || [])) kids.push(bulletP(b, s));
     }
   }
   if (spec.projects?.length) {
-    kids.push(sectionHeader(T.projects));
-    for (const p of spec.projects) { kids.push(projectTitle(p.title, p.date)); if (p.body) kids.push(projectBody(p.body)); }
+    kids.push(sectionHeader(T.projects, s));
+    for (const p of spec.projects) { kids.push(projectTitle(p.title, p.date, s)); if (p.body) kids.push(projectBody(p.body, s)); }
   }
   if (spec.education?.length) {
-    kids.push(sectionHeader(T.education));
-    for (const ed of spec.education) kids.push(eduRow(ed.school, ed.badge, ed.degree, ed.date, ed.location));
+    kids.push(sectionHeader(T.education, s));
+    for (const ed of spec.education) kids.push(eduRow(ed.school, ed.badge, ed.degree, ed.date, ed.location, s));
   }
   if (spec.skills?.length) {
-    kids.push(sectionHeader(T.skills));
-    for (const s of spec.skills) kids.push(skillRow(s.label, s.value));
+    kids.push(sectionHeader(T.skills, s));
+    for (const sk of spec.skills) kids.push(skillRow(sk.label, sk.value, s));
   }
   return makeDoc(kids);
 }
