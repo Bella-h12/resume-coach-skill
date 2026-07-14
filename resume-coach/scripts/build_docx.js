@@ -6,9 +6,10 @@
  * Usage:
  *   node build_docx.js <spec.json> [--out-dir DIR] [--pdf] [--stretch F]
  *
- *   --stretch F  vertically stretch line/paragraph spacing by factor F
- *                (e.g. 1.15) so a slightly-short resume fills the page to
- *                the bottom margin. 1 = no stretch. Typical range 1.05–1.3.
+ *   --stretch F  override the vertical spacing factor. Defaults: 1.30 for
+ *                CJK-heavy resumes (Word CJK line-height convention,
+ *                calibrated), 1.0 for Latin. Use to fine-tune the last few
+ *                lines toward the bottom margin (e.g. 1.25 / 1.35).
  *
  * The JSON spec shape (all fields optional except name):
  * {
@@ -280,7 +281,13 @@ function tryPdf(docxPath, outDir) {
   if (!specPath) { console.error("usage: node build_docx.js <spec.json> [--out-dir DIR] [--pdf]"); process.exit(1); }
   const outDir = (args.includes("--out-dir") ? args[args.indexOf("--out-dir") + 1] : path.dirname(path.resolve(specPath)));
   const wantPdf = args.includes("--pdf");
-  const stretch = args.includes("--stretch") ? Math.max(1, parseFloat(args[args.indexOf("--stretch") + 1]) || 1) : 1;
+  // Comfortable-spacing standard: CJK-heavy resumes default to 1.30 (Word CJK
+  // line-height convention, calibrated against Word rendering); Latin resumes 1.0.
+  // --stretch overrides explicitly for fine-tuning (last ±few lines).
+  const specText = fs.readFileSync(specPath, "utf8");
+  const cjkShare = (specText.match(/[\u4e00-\u9fff]/g) || []).length / Math.max(specText.length, 1);
+  const defaultStretch = cjkShare > 0.12 ? 1.30 : 1.0;
+  const stretch = args.includes("--stretch") ? Math.max(1, parseFloat(args[args.indexOf("--stretch") + 1]) || 1) : defaultStretch;
   const spec = JSON.parse(fs.readFileSync(specPath, "utf8"));
   const slug = (spec.name || "resume").trim().replace(/\s+/g, "_");
 
