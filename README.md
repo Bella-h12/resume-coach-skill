@@ -12,6 +12,8 @@ Paste your **resume** + the **job description**. Get back two **Word documents**
 
 A fresh grad's padded, hollow full page ("Responsible for… / Participated in… / Familiar with… / Optimized…" plus a soft-skill self-evaluation) becomes a full one-page resume where every bullet is owned, quantified, and mapped to the target JD — the buried capstone pulled out with its real numbers, and the crypto-experience gap flagged, not faked.
 
+Wondering where those numbers come from? The skill never invents them — it **asks you** (Step 2, the probing interview), and marks `[需补充]` when you don't have one. [See how ↓](demo/SHOWCASE.md#where-the-numbers-come-from--step-2-the-probing-interview)
+
 **→ [Read the full worked demo](demo/SHOWCASE.md)** · or open the raw files: [original](demo/Sarah_Chen_resume_ORIGINAL.docx) · [optimized V1](demo/Sarah_Chen_resume_v1.docx) · [before/after doc](demo/Sarah_Chen_before_after.docx)
 
 ## What you get

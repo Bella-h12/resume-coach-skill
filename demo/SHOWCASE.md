@@ -20,6 +20,18 @@ Inputs used: [original resume](1_sarah_chen_ORIGINAL.md) · [target JD](2_target
 
 ---
 
+## Where the numbers come from — Step 2, the probing interview
+
+The single most important thing to understand: **the coach does not generate metrics. It flags each thin bullet, asks you, and writes only after you answer.** If you don't have a figure, it leaves a `[需补充]` marker for you to fill — never a made-up number.
+
+![Step 2 — the probing interview: how the numbers get in](step2_probing_en.png)
+
+<sub>🇨🇳 中文标注版: [step2_probing_zh.png](step2_probing_zh.png)</sub>
+
+*(In this fictional demo there's no real person to interview, so "Sarah's" answers were written for the example. The point of this panel is to show **the mechanism** — in a real run, every number is typed by you.)*
+
+---
+
 ## The problem with the original
 
 The input is the resume 90% of juniors actually send — a **full page** on the surface, but padded to get there: every bullet starts with **Responsible for / Participated in / Familiar with / Optimized**, carries no number, and it's rounded out with ad-hoc filler and a soft-skill **self-evaluation** paragraph. A screener still reads *"hasn't actually done much."*

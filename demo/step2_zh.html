@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#1a1a1a; --gray:#6b7280; --line:#e5e7eb;
+    --red:#dc2626; --redbg:#fef2f2;
+    --grn:#15803d; --grnbg:#f0fdf4; --grnline:#86efac;
+    --amber:#b45309; --amberbg:#fffbeb; --amberline:#fcd34d;
+    --accent:#1f497d; --blue:#1d4ed8; --bluebg:#eff6ff;
+  }
+  body{ font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+        background:#f4f5f7; color:var(--ink); width:1280px; padding:44px 44px 40px; }
+  .head{ text-align:center; margin-bottom:26px; }
+  .head .kick{ font-size:15px; font-weight:800; letter-spacing:1px; color:var(--accent); text-transform:uppercase; }
+  .head h1{ font-size:34px; letter-spacing:-.4px; margin-top:8px; }
+  .head p{ font-size:17px; color:var(--gray); margin-top:12px; line-height:1.5; }
+  .head p b{ color:var(--ink); }
+
+  .round{ background:#fff; border-radius:16px; padding:24px 26px 26px; margin-bottom:22px;
+          box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  .flag{ display:flex; align-items:flex-start; gap:10px; background:var(--redbg);
+         border:1px solid #fca5a5; border-radius:10px; padding:12px 14px; }
+  .flag .lab{ font-size:12.5px; font-weight:800; color:var(--red); white-space:nowrap; padding-top:1px; }
+  .flag .txt{ font-size:15px; color:#7f1d1d; font-style:italic; }
+
+  .msg{ display:flex; gap:12px; margin-top:18px; align-items:flex-start; }
+  .who{ width:74px; flex:none; font-size:12px; font-weight:800; text-transform:uppercase;
+        letter-spacing:.5px; padding-top:12px; }
+  .who.coach{ color:var(--blue); }
+  .who.user{ color:#374151; text-align:right; }
+  .bubble{ font-size:15.5px; line-height:1.55; border-radius:14px; padding:13px 17px; max-width:820px; }
+  .bubble.coach{ background:var(--bluebg); border:1px solid #bfdbfe; }
+  .bubble.user { background:#f3f4f6; border:1px solid #e5e7eb; margin-left:auto; }
+  .tagline{ font-size:11.5px; color:var(--gray); margin-top:7px; }
+  .num{ background:#dcfce7; color:var(--grn); border-radius:3px; padding:0 4px; font-weight:700; }
+  .marker{ background:#fef3c7; color:var(--amber); border-radius:3px; padding:0 4px; font-weight:700; }
+
+  .result{ display:flex; align-items:flex-start; gap:11px; margin-top:18px;
+           border-radius:12px; padding:14px 16px; }
+  .result.ok{ background:var(--grnbg); border:1px solid var(--grnline); }
+  .result.hold{ background:var(--amberbg); border:1px solid var(--amberline); }
+  .result .rlab{ font-size:12.5px; font-weight:800; white-space:nowrap; padding-top:2px; }
+  .result.ok .rlab{ color:var(--grn); }
+  .result.hold .rlab{ color:var(--amber); }
+  .result .rtxt{ font-size:15.5px; line-height:1.55; }
+
+  .rule{ background:#0f2f5c; border-radius:16px; padding:22px 28px; color:#fff; }
+  .rule h2{ font-size:19px; margin-bottom:4px; }
+  .rule .sub{ font-size:13.5px; color:#9db8dd; margin-bottom:16px; }
+  .three{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+  .opt{ background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); border-radius:11px; padding:15px 16px; }
+  .opt .n{ font-size:22px; font-weight:800; }
+  .opt.a .n{ color:#86efac; } .opt.b .n{ color:#93c5fd; } .opt.c .n{ color:#fcd34d; }
+  .opt .t{ font-size:15px; font-weight:700; margin:5px 0 3px; }
+  .opt .d{ font-size:13px; color:#c7d5ea; line-height:1.5; }
+  .foot{ text-align:center; font-size:13px; color:var(--gray); margin-top:22px; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <div class="kick">工作流 · 第 2 步</div>
+    <h1>那些数字到底是怎么进来的</h1>
+    <p>教练<b>从不自己编数字</b>。它标记每一条空泛 bullet,<b>反过来问你</b>,你答了才写。<br>答不上来?就给你留一个 <b>[需补充]</b> 占位符 —— 绝不编一个假数。</p>
+  </div>
+
+  <!-- ROUND 1 · a real answer -->
+  <div class="round">
+    <div class="flag">
+      <div class="lab">⚠ 已标记</div>
+      <div class="txt">"Participated in user growth projects and helped improve user activity" —— 没数字、没说清你做了什么,暂时无法诚实改写。</div>
+    </div>
+
+    <div class="msg">
+      <div class="who coach">教练</div>
+      <div class="bubble coach">
+        这件事<b>你</b>具体做了什么 —— 独立完成还是负责某个部分?有没有 before → after 的变化可以指出来?
+        <div class="tagline">↳ 取自 <b>references/probing-questions.md</b> · 缺口类型:动词太虚 + 没有影响</div>
+      </div>
+    </div>
+
+    <div class="msg">
+      <div class="who user">你</div>
+      <div class="bubble user">
+        我设计了一个 A/B 测试,对比 3 种引导流程。最优的那个把 7 日复购率从 <span class="num">9.5% 提到 12%</span>,覆盖大约 <span class="num">4 万用户</span>。
+      </div>
+    </div>
+
+    <div class="result ok">
+      <div class="rlab">✅ 已改写 —— 用的是你给的数字</div>
+      <div class="rtxt">Designed and ran an <span class="num">A/B test</span> of 3 activation flows across <span class="num">~40K users</span>; winning variant lifted 7-day repeat-payment <span class="num">9.5%→12% (+2.5pp)</span></div>
+    </div>
+  </div>
+
+  <!-- ROUND 2 · the [需补充] fallback -->
+  <div class="round">
+    <div class="flag">
+      <div class="lab">⚠ 已标记</div>
+      <div class="txt">"Optimized the reporting process and improved efficiency" —— 空动词,没工具,没有前后耗时。</div>
+    </div>
+
+    <div class="msg">
+      <div class="who coach">教练</div>
+      <div class="bubble coach">
+        你用的什么工具?改造前后各花多长时间?每月大概省多少?
+        <div class="tagline">↳ 缺口类型:没有数字 + 缺工具</div>
+      </div>
+    </div>
+
+    <div class="msg">
+      <div class="who user">你</div>
+      <div class="bubble user">
+        我用 Python 把它自动化了…… 但说实话具体省了多少小时我记不清了。
+      </div>
+    </div>
+
+    <div class="result hold">
+      <div class="rlab">🟡 暂挂 —— 不编任何数字</div>
+      <div class="rtxt">Automated the weekly report in Python, cutting manual prep from <span class="marker">[需补充: 原耗时]</span> to <span class="marker">[需补充: 现耗时]</span> (<span class="marker">[需补充: 每月节省小时]</span> saved) —— <b>这几处你回头填,教练不猜。</b></div>
+    </div>
+  </div>
+
+  <!-- THE RULE -->
+  <div class="rule">
+    <h2>一条 bullet 没有数字时的规则</h2>
+    <div class="sub">按优先级来 —— 绝不跳过前面直接编一个。</div>
+    <div class="three">
+      <div class="opt a">
+        <div class="n">1</div>
+        <div class="t">你有数字 → 直接用</div>
+        <div class="d">你回答里的真实数字直接进 bullet。</div>
+      </div>
+      <div class="opt b">
+        <div class="n">2</div>
+        <div class="t">没数字但有规模 → 用规模</div>
+        <div class="d">「覆盖 X 区域 / Y 交易对 / N 百万行」—— 真实范围,不是假指标。</div>
+      </div>
+      <div class="opt c">
+        <div class="n">3</div>
+        <div class="t">什么都没有 → 留 [需补充]</div>
+        <div class="d">一个看得见的占位符,你之后填。教练绝不编造指标、工具或日期。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">Resume Coach · 工作流第 2 步 —— 静默诊断 → <b>追问真实事实</b> → 改写。数字永远是你的。</div>
+</body>
+</html>
