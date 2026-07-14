@@ -44,17 +44,33 @@ const ACCENT = "1F497D";
 const RULE = "CCCCCC";
 const FONT = "Arial";
 
-// ── inline **bold** parser → TextRun[] ──
+// ── inline parser → TextRun[] ──
+// Handles **bold** spans and [需补充: …] / [To add: …] placeholder markers.
+// Markers render red + bold so the user can spot every blank to fill at a glance.
+const MARKER_RED = "C00000";
+const markerRe = () => /\[(?:需补充|To add)[^\]]*\]/g;
+
+function pushWithMarkers(out, text, base, bold) {
+  const re = markerRe();
+  let last = 0, m;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) out.push(new TextRun({ text: text.slice(last, m.index), ...base, ...(bold ? { bold: true } : {}) }));
+    out.push(new TextRun({ text: m[0], ...base, bold: true, color: MARKER_RED }));
+    last = re.lastIndex;
+  }
+  if (last < text.length) out.push(new TextRun({ text: text.slice(last), ...base, ...(bold ? { bold: true } : {}) }));
+}
+
 function runs(text, base = {}) {
   const out = [];
   const re = /\*\*(.+?)\*\*/g;
   let last = 0, m;
   while ((m = re.exec(text)) !== null) {
-    if (m.index > last) out.push(new TextRun({ text: text.slice(last, m.index), ...base }));
-    out.push(new TextRun({ text: m[1], bold: true, ...base }));
+    if (m.index > last) pushWithMarkers(out, text.slice(last, m.index), base, false);
+    pushWithMarkers(out, m[1], base, true);
     last = re.lastIndex;
   }
-  if (last < text.length) out.push(new TextRun({ text: text.slice(last), ...base }));
+  if (last < text.length) pushWithMarkers(out, text.slice(last), base, false);
   return out.length ? out : [new TextRun({ text, ...base })];
 }
 
