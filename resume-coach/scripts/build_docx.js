@@ -4,7 +4,11 @@
  * and optionally a before/after comparison document.
  *
  * Usage:
- *   node build_docx.js <spec.json> [--out-dir DIR] [--pdf]
+ *   node build_docx.js <spec.json> [--out-dir DIR] [--pdf] [--stretch F]
+ *
+ *   --stretch F  vertically stretch line/paragraph spacing by factor F
+ *                (e.g. 1.15) so a slightly-short resume fills the page to
+ *                the bottom margin. 1 = no stretch. Typical range 1.05–1.3.
  *
  * The JSON spec shape (all fields optional except name):
  * {
@@ -95,7 +99,7 @@ const jobHeader = (company, role, date, location, s) => new Paragraph({
 
 const bulletP = (text, s) => new Paragraph({
   numbering: { reference: "bullets", level: 0 },
-  spacing: { before: s.gapBullet, after: s.gapBullet, line: 264, lineRule: "auto" },
+  spacing: { before: s.gapBullet, after: s.gapBullet, line: Math.round(264 * (s.lineScale || 1)), lineRule: "auto" },
   indent: { left: 380, hanging: 240 },
   children: runs(text, { size: s.body, font: FONT, color: DARK })
 });
@@ -110,7 +114,7 @@ const projectTitle = (title, date, s) => new Paragraph({
 });
 
 const projectBody = (text, s) => new Paragraph({
-  spacing: { before: 4, after: 14, line: 264, lineRule: "auto" },
+  spacing: { before: 4, after: 14, line: Math.round(264 * (s.lineScale || 1)), lineRule: "auto" },
   children: runs(text, { size: s.body, font: FONT, color: DARK })
 });
 
@@ -136,7 +140,7 @@ const eduRow = (school, badge, degree, date, location, s) => new Paragraph({
 // ── auto-scale sizing toward a full single page ──
 // Estimate content volume (bullets weighted by length + projects + skills),
 // then pick body font + vertical gaps: sparse resume breathes, dense one tightens.
-function sizeFor(spec) {
+function sizeFor(spec, stretch = 1) {
   let units = 0;
   for (const e of (spec.experience || [])) {
     units += 1.2; // role header
@@ -148,10 +152,18 @@ function sizeFor(spec) {
   units += spec.summary ? 1.8 : 0;
 
   // ~26 "units" comfortably fills a letter page at 10pt. Scale around that.
-  if (units <= 18)      return { body: 22, role: 24, meta: 20, head: 23, gapSection: 300, gapJob: 170, gapBullet: 9 };  // sparse → 11pt, airy
-  if (units <= 30)      return { body: 20, role: 22, meta: 19, head: 22, gapSection: 240, gapJob: 130, gapBullet: 7 };  // normal → 10pt
-  if (units <= 42)      return { body: 19, role: 21, meta: 18, head: 21, gapSection: 190, gapJob: 110, gapBullet: 6 };  // full → 9.5pt
-  return                       { body: 17, role: 20, meta: 17, head: 20, gapSection: 150, gapJob: 90,  gapBullet: 5 };  // dense → 8.5pt (cram to 1pg)
+  let t;
+  if (units <= 18)      t = { body: 22, role: 24, meta: 20, head: 23, gapSection: 300, gapJob: 170, gapBullet: 9 };  // sparse → 11pt, airy
+  else if (units <= 30) t = { body: 20, role: 22, meta: 19, head: 22, gapSection: 240, gapJob: 130, gapBullet: 7 };  // normal → 10pt
+  else if (units <= 42) t = { body: 19, role: 21, meta: 18, head: 21, gapSection: 190, gapJob: 110, gapBullet: 6 };  // full → 9.5pt
+  else                  t = { body: 17, role: 20, meta: 17, head: 20, gapSection: 150, gapJob: 90,  gapBullet: 5 };  // dense → 8.5pt (cram to 1pg)
+  // --stretch: widen vertical gaps aggressively (×(1+2(F−1))) and line-height gently (×F)
+  const g = 1 + 2 * (stretch - 1);
+  return { ...t,
+    gapSection: Math.round(t.gapSection * g),
+    gapJob:     Math.round(t.gapJob * g),
+    gapBullet:  Math.round(t.gapBullet * g),
+    lineScale:  stretch };
 }
 
 // ── document scaffolding shared by both docs ──
@@ -178,12 +190,12 @@ function makeDoc(children) {
 }
 
 // ── build the polished V1 resume ──
-function buildResume(spec) {
+function buildResume(spec, stretch = 1) {
   const T = Object.assign(
     { experience: "Professional Experience", projects: "Selected Projects", education: "Education", skills: "Skills" },
     spec.sectionTitles || {}
   );
-  const s = sizeFor(spec);
+  const s = sizeFor(spec, stretch);
   const kids = [];
 
   kids.push(new Paragraph({
@@ -197,7 +209,7 @@ function buildResume(spec) {
   kids.push(new Paragraph({ border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: RULE } }, spacing: { after: 28 }, children: [] }));
 
   if (spec.summary) kids.push(new Paragraph({
-    spacing: { before: 60, after: 60, line: 268, lineRule: "auto" },
+    spacing: { before: 60, after: 60, line: Math.round(268 * (s.lineScale || 1)), lineRule: "auto" },
     children: runs(spec.summary, { size: s.body, font: FONT, color: GRAY })
   }));
 
@@ -268,12 +280,13 @@ function tryPdf(docxPath, outDir) {
   if (!specPath) { console.error("usage: node build_docx.js <spec.json> [--out-dir DIR] [--pdf]"); process.exit(1); }
   const outDir = (args.includes("--out-dir") ? args[args.indexOf("--out-dir") + 1] : path.dirname(path.resolve(specPath)));
   const wantPdf = args.includes("--pdf");
+  const stretch = args.includes("--stretch") ? Math.max(1, parseFloat(args[args.indexOf("--stretch") + 1]) || 1) : 1;
   const spec = JSON.parse(fs.readFileSync(specPath, "utf8"));
   const slug = (spec.name || "resume").trim().replace(/\s+/g, "_");
 
   const written = [];
   const resumePath = path.join(outDir, `${slug}_resume_v1.docx`);
-  await Packer.toBuffer(buildResume(spec)).then(b => fs.writeFileSync(resumePath, b));
+  await Packer.toBuffer(buildResume(spec, stretch)).then(b => fs.writeFileSync(resumePath, b));
   written.push(resumePath);
 
   if (spec.comparison?.length) {
