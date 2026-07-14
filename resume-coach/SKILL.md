@@ -52,7 +52,14 @@ The zero-fabrication rule means a rewrite is only as strong as the real numbers 
 
 ### Step 2.5 · Content-sufficiency check (fill the page — legitimately)
 
-A resume that fills less than ~one page gets screened out as "hasn't done much." **Before exporting, estimate the fill** (see `references/thin-resume-playbook.md`). If it projects under ~0.8 page, do **not** render a half-empty doc — run the expansion pass first: mine each role for the achievements the user compressed into one line, expand each bullet to a full two lines, and surface legitimate sections they left off (Projects / 竞赛 / 毕设, relevant coursework, certifications, awards). This is an **evidence interview**, not fabrication — you ask, they answer, you write only what's real. Target a full one page (<10 yrs experience); never pad to two pages with fluff. This is the most common reason a rewrite looks weak, so check it every time.
+**A V1 must fill a full page — down to the bottom margin / corner marks. A half-empty page is NOT done, and is a defect on par with dropping a section.** A resume that trails off mid-page reads as "hasn't done much." **Before exporting, estimate the fill** (see `references/thin-resume-playbook.md`). If it projects under a full page, do **not** render it — run the expansion pass first:
+
+- **Do not over-cut.** Trimming a genuinely hollow line ("handled requests on time") is right — but if cutting leaves a thin page, you cut too hard. A weak-but-real bullet should be **reframed and expanded** (to ownership / value), not deleted.
+- **Expand each kept bullet to a full two lines** — add the real context, method, scope, and the decision/outcome it drove.
+- **Mine each role** for achievements the candidate compressed into one line, and split them out.
+- **Keep every original section** and surface legitimate ones they left off (Projects / 竞赛 / 毕设, relevant coursework, certifications, awards, languages).
+
+This is an **evidence interview**, not fabrication — you ask, they answer, you write only what's real. Target one **full** page (<10 yrs experience); never spill to two pages with fluff. Filling the page is the single most common reason a rewrite looks weak — check it every time, and re-expand until it reaches the bottom.
 
 ### Step 3 · Produce Version 1 + before/after, then export to Word/PDF
 
