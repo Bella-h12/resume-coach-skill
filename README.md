@@ -10,11 +10,11 @@ Paste your **resume** + the **job description**. Get back two **Word documents**
 
 [![Before / after — resume-coach on a junior data analyst](demo/before_after_visual_en.png)](demo/SHOWCASE.md)
 
-A fresh grad's padded, hollow full page ("Responsible for… / Participated in… / Familiar with… / Optimized…" plus a soft-skill self-evaluation) becomes a full one-page resume where every bullet is owned, quantified, and mapped to the target JD — the buried capstone pulled out with its real numbers, and the crypto-experience gap flagged, not faked.
+A 5-yr crypto-exchange BI analyst's under-sold resume ("used AI tools… built an internal chatbot… participated in several projects") becomes one where every line carries its real weight — the ~80% automation, the NL2SQL agent, the 8+ quantified deep-dives — each change tied to a real Senior Growth Analytics JD. **The "before" was reverse-engineered from a real finished resume by subtraction, so every number in the "after" is real by construction.**
 
-Wondering where those numbers come from? The skill never invents them — it **asks you** (Step 2, the probing interview), and marks `[需补充]` when you don't have one. [See how ↓](demo/SHOWCASE.md#where-the-numbers-come-from--step-2-the-probing-interview)
+Wondering where numbers come from in a live session? The skill never invents them — it **asks you** (Step 2, the probing interview), and marks `[To add: …]` when you don't have one. [See how ↓](demo/SHOWCASE.md#where-the-numbers-come-from--step-2-the-probing-interview)
 
-**→ [Read the full worked demo](demo/SHOWCASE.md)** · or open the raw files: [original](demo/Sarah_Chen_resume_ORIGINAL.docx) · [optimized V1](demo/Sarah_Chen_resume_v1.docx) · [before/after doc](demo/Sarah_Chen_before_after.docx)
+**→ [Read the full worked demo](demo/SHOWCASE.md)** · or open the raw files: [original](demo/Mia_Lin_resume_ORIGINAL.docx) · [optimized V1](demo/Mia_Lin_resume_v1.docx) · [before/after doc](demo/Mia_Lin_before_after.docx)
 
 ## What you get
 

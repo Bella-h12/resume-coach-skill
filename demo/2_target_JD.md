@@ -1,19 +1,20 @@
-# Target JD — Junior Data Analyst, Growth & Trading Analytics (Crypto Exchange)
+# Target JD — Senior Data Scientist, Product & Growth Analytics
 
-**Team:** Growth Analytics · **Level:** Junior (0–2 yrs) · **Location:** Remote / Singapore
+**A leading global crypto exchange · Singapore** *(condensed from a real public posting; company name withheld)*
 
-## What you'll do
-- Analyze user growth, conversion, and retention across the deposit → first-trade → repeat-trade funnel
-- Design and read **A/B experiments** for onboarding and activation flows
-- Build and own **self-serve dashboards** for ops, BD, and product teams
-- Turn data findings into concrete product / operations decisions
+Growth is the core mandate: own the analytics that power how the exchange acquires, activates, and retains users across global markets — and build AI-powered tools that scale the team's insight generation.
 
-## Must-have
-- Solid **SQL**; working **Python** (pandas)
-- Hands-on **funnel, cohort, and retention** analysis
-- Experience running or reading **A/B tests**
-- Ability to translate analysis into a recommendation, not just a chart
+## What you'll be doing
+- **Growth channel analytics** — own end-to-end measurement of acquisition channels (paid, referral, affiliate, organic): performance, efficiency, ROI; build attribution monitoring and **incrementality frameworks** separating causal impact from correlation
+- **Campaign & promotion analytics** — pre-launch sizing to post-launch readouts; incrementality methodologies (holdout tests, synthetic control, diff-in-diff) as reusable frameworks
+- **User lifecycle & retention** — activation, engagement, monetization across the lifecycle; **cohort analyses, retention models, segmentation frameworks**
+- **Experimentation** — design and execute **A/B tests** with statistical rigor; clear, actionable readouts
+- **AI-powered analytics tools** — design and build **LLM query interfaces, anomaly-detection pipelines, self-serve tooling**; apply **LLMs, RAG, and agentic workflows** to real analytical problems
+- **Stakeholder partnership** — primary analytical partner to growth leads and PMs
 
-## Nice-to-have
-- Exposure to **fintech / payments / crypto** metrics (FTD, DAU/MAU, funding rate, on-chain)
-- A shipped dashboard or model you can walk us through
+## What we look for
+- **Master's degree** in a quantitative field; **5+ years** in data science / growth analytics (fintech/crypto preferred) — a track record of **moving metrics, not just reporting them**
+- Deep growth-analytics stack experience: channel performance, campaign incrementality, acquisition funnel, **cohort retention**, lifecycle segmentation
+- **AI engineering capability** — *"not just using AI assistants, but designing and deploying them"*: LLM-based query tools, automated insight pipelines, AI agents for data workflows; strong Python, LLM APIs, prompt engineering, RAG, agentic frameworks
+- **Expert-level SQL**; A/B experiment design & analysis; dashboards, self-serve tools, automated pipelines
+- **Crypto industry experience is required** — CEX/DEX dynamics, token economics, or crypto user behavior

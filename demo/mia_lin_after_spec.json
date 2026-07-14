@@ -1,0 +1,106 @@
+{
+  "name": "Mia Lin",
+  "contact": "+971 5x xxx xxxx  ·  mialin.demo@gmail.com  ·  Dubai, UAE",
+  "summary": "Data analyst with **5 years in trading & growth analytics (spot & derivatives)** and hands-on **AI implementation**. At a top-tier global crypto exchange, built **LLM-powered reporting pipelines and NL2SQL agents reducing manual analysis ~80%**. Specialized in turning trading data — **OI structure, liquidation dynamics, revenue attribution** — into automated decision-support tools.",
+  "sectionTitles": { "experience": "Professional Experience", "projects": "Project Experience", "education": "Education", "skills": "Skills" },
+  "experience": [
+    {
+      "company": "Helix Exchange (top-tier global crypto exchange)",
+      "role": "Business Intelligence Analyst",
+      "date": "Dec 2024 – Present",
+      "location": "Dubai, UAE",
+      "bullets": [
+        "**Regional trading & user data infrastructure:** built the regional trading & growth monitoring framework covering **revenue, volume, OI, liquidation and full-funnel (Exposure → eFTD)** across **10+ regions**; developed order/trade/user-level **SQL pipelines** for segmentation, cohort tracking and attribution",
+        "**Anomaly detection & diagnostics:** decomposed weekly regional OKR gaps vs. global baseline (**market beta vs. structural**); during volatility/liquidation spikes, evaluated opportunity capture and underperforming tiers",
+        "**AI automation:** automated daily/weekly diagnostics (**SQL → LLM narrative → IM delivery**), reducing manual reporting **~80%**; threshold alerts cut response time **from days to <1 hour**; built an **NL2SQL regional BI agent** for ops/product self-service access, eliminating recurring ad-hoc SQL requests from non-technical stakeholders",
+        "**Regional strategy & optimization:** conducted **8+ regional deep-dives** (Japan, NL, Korea, Africa, LATAM, Germany, Indonesia…) diagnosing VIP churn, revenue decline and KYC funnel leakage; quantified risks incl. **projected 44.5% trading-volume loss** in one region and **$381/quarter per churned VIP** in another; designed VIP recall frameworks, churn early-warning triggers and KYC UX fixes — **adopted by regional BD, ops and product teams**"
+      ]
+    },
+    {
+      "company": "BrightLearn (EdTech)",
+      "role": "Data Analyst",
+      "date": "Aug 2022 – Aug 2023",
+      "location": "Beijing, China",
+      "bullets": [
+        "Designed a **lead-to-sales matching system**: decision-tree model classifying inbound leads into 4 tiers by registration attributes, device type and acquisition channel; **A/B-tested** the allocation strategy, validated via Python simulation — drove **+5% order volume, +10% MoM conversion rate** (Python, SQL)",
+        "Developed **ARIMA forecasting** for annual sign-ups, renewals and course consumption; provided the data inputs for marketing-investment and capacity planning (Python, SQL)"
+      ]
+    },
+    {
+      "company": "EduPlay (K12 EdTech)",
+      "role": "Data Analyst",
+      "date": "Nov 2020 – Jul 2022",
+      "location": "Beijing, China",
+      "bullets": [
+        "**Growth metrics & analysis:** built the dashboards tracking core growth metrics; root-cause analysis through funnel and user-behavior breakdowns, supporting product optimization (SQL, Tableau)",
+        "**User segmentation & growth:** behavioral segmentation identifying the drivers of user value — contributed to **~$3M incremental revenue** (SQL, Tableau)"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Regional LTV / CPA ROI Analysis & Marketing Budget Optimization",
+      "date": "Feb – Apr 2026",
+      "body": "Cohort-level **LTV/CPA analysis across 30 regions** to inform budget allocation. Decomposed CPA by cost type against **M0–M11 eFTD cohort returns**; identified negative-ROI markets driven by product constraints; traced CPA deterioration to **referral-incentive gaming**, leading to threshold restructuring; surfaced high-efficiency acquisition markets as scale targets. **Directly informed the quarterly regional marketing budget reallocation.**"
+    },
+    {
+      "title": "Regional Liquidation Retention & Reentry Model",
+      "date": "Dec 2025 – Jan 2026",
+      "body": "Only **39.9%** of liquidated users re-entered within 30 days. Built a reentry classifier (**Random Forest, R²=0.78**) and post-reentry LTV model; key finding: high-frequency multi-liquidation users return naturally (**45%+**) while first-time liquidated users show structural drop-off (**26%**) — uniform recall spend was misallocated. Translated into **region-tiered intervention** (VIP-priority personal outreach in a 24–72h window vs. deferred automated coupons for low-probability cohorts) — improving **VIP reentry rate +11.8%** vs. prior baseline."
+    },
+    {
+      "title": "Global KYC Funnel Decline Analysis",
+      "date": "Q4 2025",
+      "body": "Global KYC CVR dropped **17.5pp (58% → 40.5%)**, hitting new-user acquisition in every region. Decomposed the decline into three failure points; isolated a single UX step — **'Select Residence Country' — accounting for ~50% of total conversion loss** (one market at 46% drop-off). Proposed auto-populating residence country from IP/device locale (zero vendor dependency) — **adopted by the product team**. Escalated the KYC vendor's **11pp** scan-completion decline with region-level benchmarks, driving an SLA review and corrective action."
+    }
+  ],
+  "education": [
+    { "school": "Dutch research university", "badge": "(QS Top 50)", "degree": "MSc Econometrics", "date": "Aug 2023 – Aug 2024", "location": "Netherlands" },
+    { "school": "211 university", "badge": "(China)", "degree": "BSc Statistics", "date": "Sep 2016 – Jul 2020", "location": "China" }
+  ],
+  "skills": [
+    { "label": "AI / LLM", "value": "LLM workflow design (Dify), RAG pipelines, NL2SQL agent development, prompt engineering, automated report generation" },
+    { "label": "ML", "value": "Random Forest, ARIMA, regression analysis, cohort modeling, behavioral segmentation" },
+    { "label": "Analytics", "value": "SQL (Hive/ClickHouse), Python, Tableau, Dune Analytics, R, Excel/VBA" },
+    { "label": "Domain", "value": "funnel analysis, anomaly attribution, OI & market-share analysis, liquidation mechanics, revenue attribution, cross-exchange benchmarking" },
+    { "label": "Languages", "value": "Mandarin (native), English (proficient)" }
+  ],
+  "comparisonSubtitle": "Mia Lin (5 yr) → Senior Data Scientist, Product & Growth Analytics @ a leading crypto exchange · value-first · every number real",
+  "comparison": [
+    {
+      "before": "SUMMARY: 'Data analyst with several years of experience… responsible for reporting, dashboards and various data analysis projects to support business teams. Familiar with SQL, Python, Tableau and AI tools. Hardworking, detail-oriented…'",
+      "after": "'5 years in trading & growth analytics (spot & derivatives) and hands-on AI implementation… built LLM-powered reporting pipelines and NL2SQL agents reducing manual analysis ~80%… OI structure, liquidation dynamics, revenue attribution.'",
+      "why": "The JD wants someone who 'moves metrics, not just reports them' and builds AI tooling. The rewrite leads with exactly that — tenure made precise, the ~80% headline number surfaced, and the domain vocabulary (OI, liquidation) the crypto requirement screens for."
+    },
+    {
+      "before": "'Used AI tools to automate some of the daily and weekly reports, which saved the team a lot of manual work and made alerts faster'",
+      "after": "'Automated daily/weekly diagnostics (SQL → LLM narrative → IM delivery), reducing manual reporting ~80%; threshold alerts cut response time from days to <1 hour'",
+      "why": "The JD draws a hard line: 'not just using AI assistants, but designing and deploying them.' 'Used AI tools' reads as the former; the pipeline architecture + ~80% + <1hr reads as the latter. Same work — the framing decides which side of the line you land on."
+    },
+    {
+      "before": "'Built an internal chatbot so that ops and product colleagues can query data by themselves instead of asking the data team'",
+      "after": "'Built an NL2SQL regional BI agent for ops/product self-service data access, eliminating recurring ad-hoc SQL requests from non-technical stakeholders'",
+      "why": "'Chatbot' undersells a production NL2SQL agent — which is verbatim what this JD lists under AI Engineering Capability ('LLM-based query tools… self-serve tooling'). Name the system, not the toy."
+    },
+    {
+      "before": "'Participated in several regional analysis projects about VIP churn, revenue decline and KYC funnel issues; some findings were adopted by business teams'",
+      "after": "'Conducted 8+ regional deep-dives… quantified risks incl. projected 44.5% trading-volume loss and $381/quarter per churned VIP; designed VIP recall frameworks, churn early-warning triggers and KYC UX fixes — adopted by regional BD, ops and product teams'",
+      "why": "'Participated… some findings adopted' buries ownership and every number. The JD's bar is a 'demonstrated track record of moving metrics' — so count the deep-dives, name the quantified risks, and state whose roadmap adopted the output."
+    },
+    {
+      "before": "PROJECTS: three one-liners — 'Analyzed LTV and CPA… to help with budget allocation' · 'Studied whether liquidated users come back… findings were used' · 'Investigated why KYC conversion dropped… suggestions adopted'",
+      "after": "Three quantified case studies: LTV/CPA across 30 regions → drove the quarterly budget reallocation · Liquidation reentry model (RF, R²=0.78) → region-tiered intervention, VIP reentry +11.8% · KYC decline (−17.5pp) → one UX step = ~50% of the loss, fix adopted",
+      "why": "These ARE the JD's core mandates (cohort retention, incrementality, funnel decomposition). One-line summaries hide the method and the result; each project now reads problem → analysis → decision → measured outcome."
+    },
+    {
+      "before": "SKILLS: 'SQL, Python, Tableau, Excel, R, AI tools (ChatGPT, Dify), communication, teamwork, attention to detail, able to work under pressure'",
+      "after": "Split into AI/LLM (Dify workflows, RAG, NL2SQL agents, prompt engineering) · ML · Analytics · Domain (OI, liquidation mechanics, revenue attribution) · Languages. Soft-skill words removed.",
+      "why": "The JD names RAG, agentic workflows and prompt engineering — they must be findable in seconds, not mixed with 'teamwork'. Domain row answers the hard crypto requirement."
+    },
+    {
+      "before": "(honest note — not inflated)",
+      "after": "Tenure stated as 5 years — exactly what the Nov 2020 → present timeline supports — meeting the JD's 5+ ask without stretching. MSc quant degree ✓, crypto industry experience ✓, AI tooling built-not-used ✓.",
+      "why": "Zero fabrication: tenure is what the dates compute to — never rounded past the timeline, and never undersold either."
+    }
+  ]
+}

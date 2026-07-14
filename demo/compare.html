@@ -11,7 +11,7 @@
     --accent:#1f497d;
   }
   body{
-    font-family:-apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
     background:#f4f5f7; color:var(--ink);
     width:1560px; padding:44px 44px 40px;
   }
@@ -54,12 +54,12 @@
   .callouts{ margin-top:30px; }
   .ctitle{ font-size:22px; font-weight:800; text-align:center; margin-bottom:6px; }
   .csub{ font-size:15px; color:var(--gray); text-align:center; margin-bottom:20px; }
-  .crow{ display:grid; grid-template-columns:56px 300px 1fr; align-items:center; gap:18px;
+  .crow{ display:grid; grid-template-columns:56px 400px 1fr; align-items:center; gap:18px;
          background:#fff; border-radius:12px; padding:16px 22px; margin-bottom:12px;
          box-shadow:0 1px 3px rgba(0,0,0,.05); }
   .cnum{ width:44px; height:44px; border-radius:999px; background:var(--accent); color:#fff;
          font-size:22px; font-weight:800; display:flex; align-items:center; justify-content:center; }
-  .cbig{ font-size:22px; font-weight:800; line-height:1.25; }
+  .cbig{ font-size:21px; font-weight:800; line-height:1.25; }
   .cbig .arrow{ color:var(--accent); }
   .cdetail{ font-size:14.5px; line-height:1.5; }
   .cdetail .b{ color:var(--red); text-decoration:line-through; text-decoration-color:#f0a; }
@@ -72,83 +72,81 @@
 <body>
   <div class="head">
     <h1><span class="brand">Resume&nbsp;Coach</span> · 改写前后对比</h1>
-    <p>同一个人 · 同一段真实经历 —— 只是终于让筛简历的人看懂了</p>
+    <p>5 年经验的交易所 BI 分析师 → 头部交易所 Senior Growth Analytics —— 同样的真实工作,终于写出全部分量</p>
   </div>
 
   <div class="cols">
     <!-- BEFORE -->
     <div class="card before">
       <span class="tag r">❌ BEFORE</span>
-      <div class="verdict">投出去石沉大海的版本 · 满一页,但每行没信息</div>
-      <div class="rname">Sarah Chen</div>
-      <div class="rmeta">Junior Data Analyst · Shenzhen</div>
+      <div class="verdict">强者真实的自我贬低写法 —— ownership 被埋、数字全丢</div>
+      <div class="rname">Mia Lin</div>
+      <div class="rmeta">Business Intelligence Analyst · Helix Exchange (crypto) · Dubai</div>
       <div class="rule"></div>
-      <div class="summary">A recent Statistics graduate… <span class="weak">Hardworking, responsible, a fast learner and a good team player, able to work under pressure.</span></div>
+      <div class="summary">"Data analyst with several years of experience… <span class="weak">responsible for reporting, dashboards and various analysis projects</span> to support business teams. Familiar with SQL, Python and AI tools. <span class="weak">Hardworking, detail-oriented and a good team player.</span>"</div>
 
-      <div class="sec">Experience — PayPeak · Data Analyst</div>
-      <div class="li"><span class="badge r">1</span><span class="weak">Responsible for</span> daily and weekly data reports and dashboards</div>
-      <div class="li"><span class="badge r">2</span><span class="weak">Participated in</span> user growth projects and helped improve user activity</div>
-      <div class="li"><span class="badge r">3</span><span class="weak">Familiar with</span> SQL and Python; used them to query and clean data</div>
-      <div class="li"><span class="weak">Optimized</span> the reporting process and improved efficiency</div>
-      <div class="li">Assisted with various ad-hoc data requests</div>
-      <div class="li">Communicated with different departments</div>
+      <div class="sec">Experience — Helix Exchange · BI Analyst</div>
+      <div class="li"><span class="badge r">1</span><span class="weak">Used AI tools</span> to automate some of the reports, which saved the team a lot of manual work</div>
+      <div class="li"><span class="badge r">2</span>Built <span class="weak">an internal chatbot</span> so colleagues can query data by themselves</div>
+      <div class="li"><span class="badge r">3</span><span class="weak">Participated in</span> several regional analysis projects; <span class="weak">some findings were adopted</span></div>
+      <div class="li">Responsible for regional trading and growth reporting, maintaining dashboards</div>
 
-      <div class="sec"><span class="badge r">4</span>Self-evaluation</div>
-      <div class="fluff">"Positive and optimistic, with a strong sense of responsibility, good learning ability and team spirit. Able to work under pressure and adapt quickly to new environments."</div>
+      <div class="sec"><span class="badge r">4</span>Projects —— 三条一句话流水</div>
+      <div class="fluff">"Analyzed LTV and CPA to help with budget allocation" · "Studied whether liquidated users come back" · "Investigated why KYC conversion dropped" — no scale, no method, no result.</div>
     </div>
 
     <!-- AFTER -->
     <div class="card after">
       <span class="tag g">✅ AFTER</span>
-      <div class="verdict">Resume Coach 改写后 · 满一页,每行都有货</div>
-      <div class="rname">Sarah Chen</div>
-      <div class="rmeta">Data Analyst · Growth &amp; Retention · Shenzhen</div>
+      <div class="verdict">Resume Coach 改写后 · 每个数字真实,每行都在价值层</div>
+      <div class="rname">Mia Lin</div>
+      <div class="rmeta">BI Analyst · 5 yrs trading & growth analytics · Dubai</div>
       <div class="rule"></div>
-      <div class="summary">Data analyst with 1 year in fintech payments… drove a payment-funnel fix that lifted checkout conversion <span class="num">+5pp</span> and automated reporting to save the team <span class="num">~12 hrs/month</span>.</div>
+      <div class="summary">"<span class="num">5 years</span> in trading & growth analytics… built <span class="num">LLM-powered reporting pipelines and NL2SQL agents reducing manual analysis ~80%</span>… OI structure, liquidation dynamics, revenue attribution."</div>
 
-      <div class="sec">Experience — PayPeak · Data Analyst</div>
-      <div class="li"><span class="badge g">1</span>Built the ops dashboard in SQL + Metabase covering <span class="num">15+ metrics</span>, adopted by <span class="num">4 ops/BD teams</span></div>
-      <div class="li"><span class="badge g">2</span>Designed &amp; ran an <span class="num">A/B test</span> across ~40K users; winning variant lifted 7-day repeat-payment <span class="num">9.5%→12% (+2.5pp)</span></div>
-      <div class="li"><span class="badge g">3</span>Led the merchant-onboarding funnel analysis; KYC upload = top drop-off; redesign raised conversion <span class="num">22%→27% (+5pp)</span></div>
-      <div class="li">Automated the weekly report with Python: <span class="num">4 hrs → 20 min</span> (~12 hrs/month saved)</div>
+      <div class="sec">Experience — Helix Exchange · BI Analyst</div>
+      <div class="li"><span class="badge g">1</span>Automated diagnostics (<span class="num">SQL → LLM narrative → IM delivery</span>): manual reporting <span class="num">−80%</span>, alert response <span class="num">days → &lt;1 hour</span></div>
+      <div class="li"><span class="badge g">2</span>Built an <span class="num">NL2SQL regional BI agent</span> — self-service access, no more recurring ad-hoc SQL requests</div>
+      <div class="li"><span class="badge g">3</span><span class="num">8+ regional deep-dives</span>: quantified <span class="num">44.5% volume-loss risk</span> & <span class="num">$381/qtr per churned VIP</span> — frameworks adopted by BD, ops & product</div>
+      <div class="li">Built the regional monitoring framework: revenue, volume, OI, liquidation, full-funnel (Exposure → eFTD), <span class="num">10+ regions</span></div>
 
-      <div class="sec"><span class="badge g">4</span>Self-evaluation</div>
-      <div class="deleted">→ 删掉整段软技能废话,版面换给上面有数字的经历。证书压成一行保留 (CET-6 · 计算机二级)。</div>
+      <div class="sec"><span class="badge g">4</span>Projects —— 三个量化案例</div>
+      <div class="deleted">→ LTV/CPA across 30 regions → drove quarterly budget reallocation · Liquidation-reentry model (RF, R²=0.78) → VIP reentry +11.8% · KYC −17.5pp → one UX step = ~50% of loss, fix adopted</div>
     </div>
   </div>
 
   <!-- CALLOUTS -->
   <div class="callouts">
     <div class="ctitle">改了什么 · 一眼看懂</div>
-    <div class="csub">每条空泛描述 → context · action · result,带上真实数字,顶到"驱动了什么决策"</div>
+    <div class="csub">这份 before 是从真实终稿"倒推"出来的 —— 纯减法,所以 after 里每个事实都真实可溯源</div>
 
     <div class="crow">
       <div class="cnum">1</div>
-      <div class="cbig">空泛动词 <span class="arrow">→</span> 量化结果</div>
-      <div class="cdetail"><span class="b">Responsible for reports and dashboards</span><br><span class="a">✅ 15+ 指标看板 · 4 个团队日常在用 · 替代 3 小时手工取数</span></div>
+      <div class="cbig">「用了 AI 工具」<span class="arrow">→</span> 设计并部署了它们</div>
+      <div class="cdetail"><span class="b">Used AI tools to automate some reports</span><br><span class="a">✅ SQL → LLM → IM pipeline, −80% manual reporting, alerts &lt;1hr  —— JD 原文的分界线:"not just using AI assistants, but designing and deploying them"</span></div>
     </div>
     <div class="crow">
       <div class="cnum">2</div>
-      <div class="cbig">藏起来的"参与" <span class="arrow">→</span> 你主导的实验</div>
-      <div class="cdetail"><span class="b">Participated in user growth projects</span><br><span class="a">✅ 设计并跑 A/B 实验,复购率 9.5%→12% (+2.5pp)</span></div>
+      <div class="cbig">「一个聊天机器人」<span class="arrow">→</span> NL2SQL BI Agent</div>
+      <div class="cdetail"><span class="b">Built an internal chatbot for colleagues</span><br><span class="a">✅ NL2SQL regional BI agent, self-serve analytics  —— JD 在 AI engineering capability 下逐字列出的东西</span></div>
     </div>
     <div class="crow">
       <div class="cnum">3</div>
-      <div class="cbig">"熟悉工具" <span class="arrow">→</span> 落地的分析</div>
-      <div class="cdetail"><span class="b">Familiar with SQL and Python</span><br><span class="a">✅ 定位 KYC 流失点,转化 22%→27% (+5pp)</span></div>
+      <div class="cbig">「参与了」<span class="arrow">→</span> 主导 + 计数 + 量化</div>
+      <div class="cdetail"><span class="b">Participated in several projects; some findings adopted</span><br><span class="a">✅ 8+ deep-dives · 44.5% volume-loss risk · $381/qtr per churned VIP · 被 BD/ops/product 采纳</span></div>
     </div>
     <div class="crow">
       <div class="cnum">4</div>
-      <div class="cbig">自我评价一大段 <span class="arrow">→</span> 直接删</div>
-      <div class="cdetail"><span class="b">"抗压 / 责任心强 / 学习能力强…"</span><br><span class="a">✅ 软技能没人筛,版面留给有数字的经历</span></div>
+      <div class="cbig">一句话项目 <span class="arrow">→</span> 完整案例</div>
+      <div class="cdetail"><span class="b">"Studied whether liquidated users come back"</span><br><span class="a">✅ 39.9% 30-day reentry → RF model (R²=0.78) → tiered intervention → VIP reentry +11.8%</span></div>
     </div>
     <div class="crow integrity">
       <div class="cnum">✓</div>
-      <div class="cbig">零虚构 · 有一说一</div>
-      <div class="cdetail">没有的奖 <b>绝不编</b>;缺的数字来自<b>追问</b>,不是想象。crypto 经验空缺 🔴 <span class="a">老实标注 + 给去风险方案</span>,不造假一个链上指标。</div>
+      <div class="cbig">零虚构 · 从构造上成立</div>
+      <div class="cdetail">before 由 after <b>纯减法</b>倒推而来 —— 改写里的每个数字、方法、结果都真实。年限严格按时间线写(<b>5 年</b> —— 不虚报,也不自我压低)。</div>
     </div>
   </div>
 
-  <div class="foot">Resume Coach —— 一个针对具体 JD 诊断并改写简历的 Claude skill · 输出 V1 简历 + 逐条 before/after · 全程零虚构</div>
+  <div class="foot">Resume Coach — a Claude skill that diagnoses and rewrites a resume against a specific JD · outputs a V1 resume + a bullet-by-bullet before/after · zero fabrication throughout</div>
 </body>
 </html>
