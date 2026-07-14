@@ -1,8 +1,8 @@
 {
   "name": "Sarah Chen",
   "contact": "陈雨萱  ·  Junior Data Analyst  ·  Shenzhen  ·  sarah.chen@email.com  ·  138-xxxx-xxxx",
-  "summary": "Data analyst with experience in data analysis and reporting. Familiar with SQL and Python. Hardworking and a good team player. Looking for a data analyst role in fintech or crypto.",
-  "sectionTitles": { "experience": "Experience", "education": "Education", "skills": "Skills" },
+  "summary": "A recent Statistics graduate with a strong interest in data analysis, hoping to grow into a data analyst role in the fintech or crypto industry. Familiar with SQL, Python and Excel, with knowledge of statistics and machine learning. Hardworking, responsible, a fast learner and a good team player, able to work under pressure. Looking forward to contributing to the company and growing together with the team.",
+  "sectionTitles": { "experience": "Internship Experience", "projects": "Campus & Project Experience", "education": "Education", "skills": "Additional Information" },
   "experience": [
     {
       "company": "PayPeak (fintech payments startup)",
@@ -12,8 +12,10 @@
       "bullets": [
         "Responsible for daily and weekly data reports and dashboards for the operations team",
         "Participated in user growth projects and helped improve user activity through data analysis",
-        "Familiar with SQL and Python; used them to query and clean data",
-        "Optimized the reporting process and improved team efficiency"
+        "Familiar with SQL and Python; used them to query and clean data as needed",
+        "Optimized the reporting process and improved the team's work efficiency",
+        "Assisted the product and operations teams with various ad-hoc data requests",
+        "Communicated with different departments to understand their data needs"
       ]
     },
     {
@@ -22,14 +24,31 @@
       "date": "2023.06 – 2023.09",
       "location": "Guangzhou",
       "bullets": [
-        "Assisted analysts with daily data reports and supported the 618 promotion data review"
+        "Assisted analysts with daily data reports and supported the 618 promotion data review",
+        "Learned to use SQL and the company's BI tools under the guidance of my mentor",
+        "Completed data collection and organization tasks assigned by the team"
       ]
     }
   ],
+  "projects": [
+    {
+      "title": "Course Project — E-commerce User Data Analysis",
+      "date": "2023.10",
+      "body": "Used Python and Excel to analyze a public e-commerce dataset, made some charts and wrote a summary report. Got a good grade."
+    },
+    {
+      "title": "Undergraduate Capstone — User Churn Prediction",
+      "date": "2024.03 – 2024.06",
+      "body": "Built a machine learning model to predict user churn and learned to use scikit-learn. Wrote a thesis and passed the defense."
+    }
+  ],
   "education": [
-    { "school": "South China University of Technology", "degree": "BSc, Statistics", "date": "2020 – 2024", "location": "Guangzhou" }
+    { "school": "South China University of Technology", "degree": "BSc, Statistics  |  Main courses: probability & statistics, regression analysis, machine learning, database, data structures  ·  GPA 3.6/4.0", "date": "2020 – 2024", "location": "Guangzhou" }
   ],
   "skills": [
-    { "label": "Skills", "value": "SQL, Python, Excel; familiar with data analysis and visualization" }
+    { "label": "Skills", "value": "SQL, Python, Excel, Tableau; familiar with data analysis, statistics and machine learning" },
+    { "label": "Certificates", "value": "CET-6; National Computer Rank Examination Level 2" },
+    { "label": "Campus Activities", "value": "Member of the Student Union Publicity Department; volunteer at school events" },
+    { "label": "Self-evaluation", "value": "Positive and optimistic, with a strong sense of responsibility, good learning ability and team spirit. Able to work under pressure and adapt quickly to new environments." }
   ]
 }

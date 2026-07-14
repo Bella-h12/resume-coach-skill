@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#1a1a1a; --gray:#6b7280; --line:#e5e7eb;
+    --red:#dc2626; --redbg:#fef2f2; --redline:#fca5a5;
+    --grn:#15803d; --grnbg:#f0fdf4; --grnline:#86efac;
+    --accent:#1f497d;
+  }
+  body{
+    font-family:-apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+    background:#f4f5f7; color:var(--ink);
+    width:1560px; padding:44px 44px 40px;
+  }
+  .head{ text-align:center; margin-bottom:8px; }
+  .head h1{ font-size:40px; letter-spacing:-.5px; }
+  .head h1 .brand{ color:var(--accent); }
+  .head p{ font-size:19px; color:var(--gray); margin-top:10px; }
+  .cols{ display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:26px; }
+
+  .card{ background:#fff; border-radius:14px; padding:26px 28px 28px;
+         box-shadow:0 1px 3px rgba(0,0,0,.06); position:relative; }
+  .card.before{ border-top:6px solid var(--red); }
+  .card.after { border-top:6px solid var(--grn); }
+  .tag{ display:inline-block; font-size:15px; font-weight:800; padding:5px 12px;
+        border-radius:999px; margin-bottom:4px; letter-spacing:.3px; }
+  .tag.r{ background:var(--redbg); color:var(--red); }
+  .tag.g{ background:var(--grnbg); color:var(--grn); }
+  .verdict{ font-size:14px; color:var(--gray); margin:6px 0 16px; }
+
+  .rname{ font-size:23px; font-weight:800; }
+  .rmeta{ font-size:13px; color:var(--gray); margin:3px 0 12px; }
+  .rule{ height:1px; background:var(--line); margin:10px 0 14px; }
+  .sec{ font-size:12.5px; font-weight:800; color:var(--accent); letter-spacing:1px;
+        text-transform:uppercase; margin:14px 0 8px; }
+  .summary{ font-size:14px; line-height:1.55; color:#374151; }
+  .li{ font-size:14px; line-height:1.5; padding-left:18px; position:relative; margin:8px 0; }
+  .li::before{ content:"•"; position:absolute; left:2px; color:#9ca3af; }
+  .badge{ display:inline-flex; align-items:center; justify-content:center;
+          width:22px; height:22px; border-radius:999px; font-size:13px; font-weight:800;
+          color:#fff; margin-right:7px; vertical-align:-3px; }
+  .badge.r{ background:var(--red); }
+  .badge.g{ background:var(--grn); }
+  .weak{ background:#fde2e2; color:var(--red); border-radius:3px; padding:0 3px; font-weight:600; }
+  .num{ background:#dcfce7; color:var(--grn); border-radius:3px; padding:0 3px; font-weight:700; }
+  .deleted{ font-size:13.5px; color:var(--grn); font-style:italic; background:var(--grnbg);
+            border:1px dashed var(--grnline); border-radius:8px; padding:10px 12px; margin-top:6px; }
+  .fluff{ font-size:13.5px; color:#9b1c1c; background:var(--redbg); border:1px dashed var(--redline);
+          border-radius:8px; padding:10px 12px; margin-top:6px; line-height:1.45; }
+
+  .callouts{ margin-top:30px; }
+  .ctitle{ font-size:22px; font-weight:800; text-align:center; margin-bottom:6px; }
+  .csub{ font-size:15px; color:var(--gray); text-align:center; margin-bottom:20px; }
+  .crow{ display:grid; grid-template-columns:56px 300px 1fr; align-items:center; gap:18px;
+         background:#fff; border-radius:12px; padding:16px 22px; margin-bottom:12px;
+         box-shadow:0 1px 3px rgba(0,0,0,.05); }
+  .cnum{ width:44px; height:44px; border-radius:999px; background:var(--accent); color:#fff;
+         font-size:22px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .cbig{ font-size:22px; font-weight:800; line-height:1.25; }
+  .cbig .arrow{ color:var(--accent); }
+  .cdetail{ font-size:14.5px; line-height:1.5; }
+  .cdetail .b{ color:var(--red); text-decoration:line-through; text-decoration-color:#f0a; }
+  .cdetail .a{ color:var(--grn); font-weight:700; }
+  .crow.integrity{ background:#f8faff; border:1.5px solid #c7d7f0; }
+  .crow.integrity .cnum{ background:#0f766e; }
+  .foot{ text-align:center; font-size:13.5px; color:var(--gray); margin-top:20px; line-height:1.6; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1><span class="brand">Resume&nbsp;Coach</span> · 改写前后对比</h1>
+    <p>同一个人 · 同一段真实经历 —— 只是终于让筛简历的人看懂了</p>
+  </div>
+
+  <div class="cols">
+    <!-- BEFORE -->
+    <div class="card before">
+      <span class="tag r">❌ BEFORE</span>
+      <div class="verdict">投出去石沉大海的版本 · 满一页,但每行没信息</div>
+      <div class="rname">Sarah Chen</div>
+      <div class="rmeta">Junior Data Analyst · Shenzhen</div>
+      <div class="rule"></div>
+      <div class="summary">A recent Statistics graduate… <span class="weak">Hardworking, responsible, a fast learner and a good team player, able to work under pressure.</span></div>
+
+      <div class="sec">Experience — PayPeak · Data Analyst</div>
+      <div class="li"><span class="badge r">1</span><span class="weak">Responsible for</span> daily and weekly data reports and dashboards</div>
+      <div class="li"><span class="badge r">2</span><span class="weak">Participated in</span> user growth projects and helped improve user activity</div>
+      <div class="li"><span class="badge r">3</span><span class="weak">Familiar with</span> SQL and Python; used them to query and clean data</div>
+      <div class="li"><span class="weak">Optimized</span> the reporting process and improved efficiency</div>
+      <div class="li">Assisted with various ad-hoc data requests</div>
+      <div class="li">Communicated with different departments</div>
+
+      <div class="sec"><span class="badge r">4</span>Self-evaluation</div>
+      <div class="fluff">"Positive and optimistic, with a strong sense of responsibility, good learning ability and team spirit. Able to work under pressure and adapt quickly to new environments."</div>
+    </div>
+
+    <!-- AFTER -->
+    <div class="card after">
+      <span class="tag g">✅ AFTER</span>
+      <div class="verdict">Resume Coach 改写后 · 满一页,每行都有货</div>
+      <div class="rname">Sarah Chen</div>
+      <div class="rmeta">Data Analyst · Growth &amp; Retention · Shenzhen</div>
+      <div class="rule"></div>
+      <div class="summary">Data analyst with 1 year in fintech payments… drove a payment-funnel fix that lifted checkout conversion <span class="num">+5pp</span> and automated reporting to save the team <span class="num">~12 hrs/month</span>.</div>
+
+      <div class="sec">Experience — PayPeak · Data Analyst</div>
+      <div class="li"><span class="badge g">1</span>Built the ops dashboard in SQL + Metabase covering <span class="num">15+ metrics</span>, adopted by <span class="num">4 ops/BD teams</span></div>
+      <div class="li"><span class="badge g">2</span>Designed &amp; ran an <span class="num">A/B test</span> across ~40K users; winning variant lifted 7-day repeat-payment <span class="num">9.5%→12% (+2.5pp)</span></div>
+      <div class="li"><span class="badge g">3</span>Led the merchant-onboarding funnel analysis; KYC upload = top drop-off; redesign raised conversion <span class="num">22%→27% (+5pp)</span></div>
+      <div class="li">Automated the weekly report with Python: <span class="num">4 hrs → 20 min</span> (~12 hrs/month saved)</div>
+
+      <div class="sec"><span class="badge g">4</span>Self-evaluation</div>
+      <div class="deleted">→ 删掉整段软技能废话,版面换给上面有数字的经历。证书压成一行保留 (CET-6 · 计算机二级)。</div>
+    </div>
+  </div>
+
+  <!-- CALLOUTS -->
+  <div class="callouts">
+    <div class="ctitle">改了什么 · 一眼看懂</div>
+    <div class="csub">每条空泛描述 → context · action · result,带上真实数字,顶到"驱动了什么决策"</div>
+
+    <div class="crow">
+      <div class="cnum">1</div>
+      <div class="cbig">空泛动词 <span class="arrow">→</span> 量化结果</div>
+      <div class="cdetail"><span class="b">Responsible for reports and dashboards</span><br><span class="a">✅ 15+ 指标看板 · 4 个团队日常在用 · 替代 3 小时手工取数</span></div>
+    </div>
+    <div class="crow">
+      <div class="cnum">2</div>
+      <div class="cbig">藏起来的"参与" <span class="arrow">→</span> 你主导的实验</div>
+      <div class="cdetail"><span class="b">Participated in user growth projects</span><br><span class="a">✅ 设计并跑 A/B 实验,复购率 9.5%→12% (+2.5pp)</span></div>
+    </div>
+    <div class="crow">
+      <div class="cnum">3</div>
+      <div class="cbig">"熟悉工具" <span class="arrow">→</span> 落地的分析</div>
+      <div class="cdetail"><span class="b">Familiar with SQL and Python</span><br><span class="a">✅ 定位 KYC 流失点,转化 22%→27% (+5pp)</span></div>
+    </div>
+    <div class="crow">
+      <div class="cnum">4</div>
+      <div class="cbig">自我评价一大段 <span class="arrow">→</span> 直接删</div>
+      <div class="cdetail"><span class="b">"抗压 / 责任心强 / 学习能力强…"</span><br><span class="a">✅ 软技能没人筛,版面留给有数字的经历</span></div>
+    </div>
+    <div class="crow integrity">
+      <div class="cnum">✓</div>
+      <div class="cbig">零虚构 · 有一说一</div>
+      <div class="cdetail">没有的奖 <b>绝不编</b>;缺的数字来自<b>追问</b>,不是想象。crypto 经验空缺 🔴 <span class="a">老实标注 + 给去风险方案</span>,不造假一个链上指标。</div>
+    </div>
+  </div>
+
+  <div class="foot">Resume Coach —— 一个针对具体 JD 诊断并改写简历的 Claude skill · 输出 V1 简历 + 逐条 before/after · 全程零虚构</div>
+</body>
+</html>

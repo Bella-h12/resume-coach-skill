@@ -8,9 +8,11 @@ Built for **crypto / fintech data-analyst** roles (OI, funding rate, eFTD, DAU/M
 
 ## 👀 See it work — before / after
 
-**→ [Worked demo: a junior data analyst's resume, before & after](demo/SHOWCASE.md)**
+[![Before / after — resume-coach on a junior data analyst](demo/before_after_visual_en.png)](demo/SHOWCASE.md)
 
-A fresh grad's half-page list of duties ("Responsible for… / Familiar with… / Optimized…") becomes a full one-page resume where every bullet is owned, quantified, and mapped to the target JD — with the missing Projects section filled in legitimately and the real crypto-experience gap flagged, not faked. The [original](demo/Sarah_Chen_resume_ORIGINAL.docx), the [optimized V1](demo/Sarah_Chen_resume_v1.docx), and the [before/after doc](demo/Sarah_Chen_before_after.docx) are all in [`demo/`](demo/).
+A fresh grad's padded, hollow full page ("Responsible for… / Participated in… / Familiar with… / Optimized…" plus a soft-skill self-evaluation) becomes a full one-page resume where every bullet is owned, quantified, and mapped to the target JD — the buried capstone pulled out with its real numbers, and the crypto-experience gap flagged, not faked.
+
+**→ [Read the full worked demo](demo/SHOWCASE.md)** · or open the raw files: [original](demo/Sarah_Chen_resume_ORIGINAL.docx) · [optimized V1](demo/Sarah_Chen_resume_v1.docx) · [before/after doc](demo/Sarah_Chen_before_after.docx)
 
 ## What you get
 
