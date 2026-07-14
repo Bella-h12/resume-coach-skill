@@ -33,6 +33,12 @@ Before rewriting, **infer years of experience from the timeline and set the valu
 - If the user genuinely has no metric, use **scale** instead of inventing one: "covering X regions / Y trading pairs / Z user segments / N million rows". If even scale is unknown, insert a placeholder — never fabricate. **Match the marker to the resume's language**: `[To add: ...]` for an English resume, `[需补充: ...]` for a Chinese one.
 - Disambiguate **percentage points vs percent**. "+6pp" and "+6%" are different claims.
 
+## Dates — concrete and sane
+
+- Every role and project gets a **concrete range** (`2025.03 – 2025.10`), not a bare year. A lone "2025" reads as evasive.
+- **Sanity-check every date against today's date.** "2024 – ongoing" on a resume written in 2026 is a red flag you introduced, not the candidate.
+- Side projects read best **already finished** — an open-ended "ongoing" invites "so what happened to it?".
+
 ## Push to the influence layer
 
 This is how you *execute* the value-first lens from §0 on a single bullet. Always ask: *what decision or business outcome did this work drive? what problem did it solve?* Rewrite up one level — and for senior candidates, up two.
