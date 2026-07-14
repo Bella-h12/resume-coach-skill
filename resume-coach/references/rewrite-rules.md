@@ -2,6 +2,21 @@
 
 The standard every rewritten bullet is held to. These are McKinsey-grade resume mechanics, industry-agnostic. Crypto-specific vocabulary lives separately in `crypto-module.md`.
 
+## 0 · Value first — the overriding lens (read before anything below)
+
+**Every bullet must first answer: what business value did this create, or what problem did it solve?** This lens applies to *everyone* — junior and senior alike. It is not a nice-to-have; a bullet that only describes an activity ("built a dashboard", "handled data requests", "supported A/B tests", "automated a report") has **failed** until you can state the value or the problem underneath it.
+
+- ❌ activity: *"Built and maintained dashboards for the operations team"*
+- ✅ value: *"Built the payments-health dashboard that let ops catch failed-transaction spikes same-day, cutting merchant-impacting incidents [需补充: X%]"* — now it names a problem solved.
+
+**Seniority does not change the lens — only the expected magnitude of value.** The more experience the timeline shows, the bigger the value each bullet must carry:
+
+- **Junior / <2 yrs** — concrete, shipped outcomes are enough ("my analysis drove X change").
+- **Mid / 3–5 yrs** — at least one **owned outcome or problem solved** per role, not a task list.
+- **Senior / 5 yrs+** — **every role must open with a value bullet**: a business result, a 0→1 you stood up, the *magnitude* of an optimization, or cross-team influence. Pure-execution lines ("built dashboard", "pulled data for A/B", "handled ad-hoc requests on time") are **red flags at this level** — reframe them to the value/ownership underneath, or cut them.
+
+Before rewriting, **infer years of experience from the timeline and set the value bar accordingly.** Then lead each role with its single highest-value bullet. The value is often already hiding in the material (e.g. a churn analysis that drove a win-back program) — surface it, don't restate it flatly.
+
 ## Structure
 
 - Every bullet: **context → action → result**. No STAR labels, no "Situation:" prefixes.
@@ -20,10 +35,11 @@ The standard every rewritten bullet is held to. These are McKinsey-grade resume 
 
 ## Push to the influence layer
 
-Always ask: *what decision or business outcome did this work drive?* Rewrite up one level.
+This is how you *execute* the value-first lens from §0 on a single bullet. Always ask: *what decision or business outcome did this work drive? what problem did it solve?* Rewrite up one level — and for senior candidates, up two.
 
 - ❌ "Analyzed regional LTV data" → ✅ "Identified EU campaigns as the primary CPA drag, informing a $2M budget reallocation"
 - ❌ "Built dashboard for trading volume" → ✅ "Built real-time volume dashboard adopted by 3 regional BD teams for weekly review"
+- ❌ "Handled ad-hoc data requests, delivering on time" → ✅ (senior) reframe to the domain you owned — "Owned growth analytics for the onboarding funnel, defining the metrics product shipped against" — or cut it.
 
 ## Banned mushy verbs → what to replace them with
 

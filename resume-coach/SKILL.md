@@ -36,6 +36,8 @@ The deliverable is **two Word documents**: (1) an optimized **Version 1 resume**
 
 Read `references/diagnosis-framework.md` and work out, for your own guidance: the match score, the 🟢/🟡/🔴 fit matrix, the red-line flags, and the prioritized fix list. **Keep all of this internal.** It decides which bullets to rewrite and how — it is never part of what you hand back. (Only surface a diagnosis if the user explicitly asks "why" or "what's weak".)
 
+**Also infer years of experience from the timeline and set the value bar** (see `references/rewrite-rules.md` §0 · Value first). A 5-year candidate whose bullets read as junior execution ("built dashboard", "handled requests on time") is the diagnosis's top finding, not a wording nit — flag which roles fail to open with a business-value bullet.
+
 ### Step 2 · Fill the facts (so V1 isn't full of holes)
 
 The zero-fabrication rule means a rewrite is only as strong as the real numbers behind it. Before generating the document, scan for bullets that lack a number/scale. For each, ask a focused question from `references/probing-questions.md` and wait for the user's answer. Only after you've gathered what's realistically available do you build V1. If the user can't supply a figure, keep a `[需补充: …]` marker in that spot rather than inventing one.
@@ -47,6 +49,7 @@ A resume that fills less than ~one page gets screened out as "hasn't done much."
 ### Step 3 · Produce Version 1 + before/after, then export to Word/PDF
 
 Read `references/rewrite-rules.md` and, for crypto/fintech DA roles, also `references/crypto-module.md`. Use `references/bullet-examples.md` as the quality bar. Every rewritten bullet must:
+- **answer "what business value / what problem solved" first** (`rewrite-rules.md` §0) — this is the overriding lens; **lead each role with its single highest-value bullet, scaled to the candidate's seniority**, and reframe or cut pure-execution lines
 - lead with a strong action verb (Built / Designed / Led / Delivered / Reduced / Drove / Identified — not 负责/参与/熟悉/优化)
 - follow **context → action → result** (no STAR labels)
 - carry ≥1 number, %, or scale indicator (or an explicit `[需补充]` marker)
