@@ -30,7 +30,7 @@ Before rewriting, **infer years of experience from the timeline and set the valu
 - Prefer **impact** metrics over **activity** metrics:
   - ❌ "automated 5 reports"
   - ✅ "automated weekly reporting pipeline, cutting analyst prep time 80%"
-- If the user genuinely has no metric, use **scale** instead of inventing one: "covering X regions / Y trading pairs / Z user segments / N million rows". If even scale is unknown, insert `[需补充: ...]` — never fabricate.
+- If the user genuinely has no metric, use **scale** instead of inventing one: "covering X regions / Y trading pairs / Z user segments / N million rows". If even scale is unknown, insert a placeholder — never fabricate. **Match the marker to the resume's language**: `[To add: ...]` for an English resume, `[需补充: ...]` for a Chinese one.
 - Disambiguate **percentage points vs percent**. "+6pp" and "+6%" are different claims.
 
 ## Push to the influence layer
