@@ -6,6 +6,12 @@ Built for **crypto / fintech data-analyst** roles (OI, funding rate, eFTD, DAU/M
 
 > **It never fabricates.** It improves the language and structure of what's real. If a bullet lacks a number, it asks you or leaves a `[需补充]` marker — it does not invent metrics, tools, or dates.
 
+## 👀 See it work — before / after
+
+**→ [Worked demo: a junior data analyst's resume, before & after](demo/SHOWCASE.md)**
+
+A fresh grad's half-page list of duties ("Responsible for… / Familiar with… / Optimized…") becomes a full one-page resume where every bullet is owned, quantified, and mapped to the target JD — with the missing Projects section filled in legitimately and the real crypto-experience gap flagged, not faked. The [original](demo/Sarah_Chen_resume_ORIGINAL.docx), the [optimized V1](demo/Sarah_Chen_resume_v1.docx), and the [before/after doc](demo/Sarah_Chen_before_after.docx) are all in [`demo/`](demo/).
+
 ## What you get
 
 1. **`<Name>_resume_v1.docx`** — the optimized Version 1 resume: every bullet in `context → action → result` form, quantified, pushed to the influence layer, ≤2 lines, no buzzwords. (`--pdf` also emits a PDF.)

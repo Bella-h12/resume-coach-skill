@@ -1,0 +1,35 @@
+{
+  "name": "Sarah Chen",
+  "contact": "陈雨萱  ·  Junior Data Analyst  ·  Shenzhen  ·  sarah.chen@email.com  ·  138-xxxx-xxxx",
+  "summary": "Data analyst with experience in data analysis and reporting. Familiar with SQL and Python. Hardworking and a good team player. Looking for a data analyst role in fintech or crypto.",
+  "sectionTitles": { "experience": "Experience", "education": "Education", "skills": "Skills" },
+  "experience": [
+    {
+      "company": "PayPeak (fintech payments startup)",
+      "role": "Data Analyst",
+      "date": "2024.07 – now",
+      "location": "Shenzhen",
+      "bullets": [
+        "Responsible for daily and weekly data reports and dashboards for the operations team",
+        "Participated in user growth projects and helped improve user activity through data analysis",
+        "Familiar with SQL and Python; used them to query and clean data",
+        "Optimized the reporting process and improved team efficiency"
+      ]
+    },
+    {
+      "company": "ByteWave (internet / e-commerce)",
+      "role": "Data Analysis Intern",
+      "date": "2023.06 – 2023.09",
+      "location": "Guangzhou",
+      "bullets": [
+        "Assisted analysts with daily data reports and supported the 618 promotion data review"
+      ]
+    }
+  ],
+  "education": [
+    { "school": "South China University of Technology", "degree": "BSc, Statistics", "date": "2020 – 2024", "location": "Guangzhou" }
+  ],
+  "skills": [
+    { "label": "Skills", "value": "SQL, Python, Excel; familiar with data analysis and visualization" }
+  ]
+}
