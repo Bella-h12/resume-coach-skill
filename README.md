@@ -2,7 +2,7 @@
 
 Paste your **resume** + the **job description**. Get back two **Word documents**: an optimized **Version 1 resume** ready to send, and a **before/after comparison** so you see exactly what changed — rewritten to read like a strong human wrote it, not AI mush.
 
-Built for **crypto / fintech data-analyst** roles (OI, funding rate, eFTD, DAU/MAU, Binance / OKX / Bybit / Coinbase vocabulary), with a clean **generic fallback** for any role or industry.
+**Works for any role or industry.** It ships with an *optional* crypto / fintech data-analyst module (OI, funding rate, eFTD, DAU/MAU, Binance / OKX / Bybit / Coinbase vocabulary) that loads **only** when the target JD is a crypto-exchange role — every other role uses the industry-agnostic rules.
 
 > **It never fabricates.** It improves the language and structure of what's real. If a bullet lacks a number, it asks you or leaves a `[需补充]` marker — it does not invent metrics, tools, or dates.
 
@@ -78,7 +78,7 @@ resume-coach/
 - **Anti-generic by construction** — banned mushy verbs, a read-aloud test on every bullet.
 - **Diagnose before rewrite** — no cosmetic edits; know where you stand first.
 - **Zero fabrication** — ask or mark `[需补充]`, never invent.
-- **Crypto-native, generically usable** — the wedge is domain vocabulary; the fallback keeps it useful anywhere.
+- **General by default, crypto-capable** — industry-agnostic rules for any role, plus an optional crypto vocabulary module that loads only for crypto-exchange JDs.
 
 ## License
 

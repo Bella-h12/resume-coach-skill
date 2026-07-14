@@ -1,13 +1,13 @@
 ---
 name: resume-coach
-description: Diagnose and rewrite a resume against a specific job description (JD). Produces a match score, a 🟢/🟡/🔴 fit matrix, first-principles red-line flags, then rewrites each weak bullet into context→action→result form with real numbers — never fabricating facts. Crypto/fintech data-analyst native (OI, funding rate, eFTD, DAU/MAU, Binance/OKX/Bybit/Coinbase vocabulary) with a clean generic fallback for any role or industry. Use when the user wants to 改简历 / 优化简历 / 针对 JD 改简历, "tailor my resume to this job", "rewrite my resume", "resume feedback", or pastes a resume plus a job description.
+description: Diagnose and rewrite a resume against a specific job description (JD). Produces a match score, a 🟢/🟡/🔴 fit matrix, first-principles red-line flags, then rewrites each weak bullet into context→action→result form with real numbers — never fabricating facts. Works for any role or industry; ships with an optional crypto/fintech data-analyst module (OI, funding rate, eFTD, DAU/MAU, Binance/OKX/Bybit/Coinbase vocabulary) that loads only for crypto-exchange roles. Use when the user wants to 改简历 / 优化简历 / 针对 JD 改简历, "tailor my resume to this job", "rewrite my resume", "resume feedback", or pastes a resume plus a job description.
 ---
 
 # Resume Coach
 
 Turn a raw resume + a target JD into **two Word documents**: an optimized **Version 1 resume** ready to send, and a **before/after comparison** so the user sees exactly what changed. The diagnosis that drives the rewrite runs silently under the hood — it's not part of the output unless the user asks for it.
 
-This is the packaged brain from a crypto/fintech data-analyst coaching workflow. It is **crypto-native by default** but degrades gracefully to any role.
+This is a **general resume skill**. It ships with an *optional* crypto/fintech data-analyst module (`references/crypto-module.md`) that loads **only** for crypto-exchange roles; every other role uses the industry-agnostic rules.
 
 ## Inputs you need
 
